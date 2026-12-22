@@ -217,7 +217,7 @@ class NodePDFToMD():
 if __name__ == "__main__":
     setup_logging()
     init_state = {
-        "pdf_path": r"C:\Users\mdy15\Desktop\.pdf",
+        "pdf_path": r"C:\kuakedownload\尚硅谷08：RAG项目\4.资料\03-设备手册汇总\doc\H3C LA2608室内无线网关 用户手册-6W100-整本手册.pdf",
         "file_dir": r"C:\kuakedownload\output"
     }
     node_pdf_to_md = NodePDFToMD()
