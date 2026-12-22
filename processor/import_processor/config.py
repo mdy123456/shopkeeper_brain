@@ -9,9 +9,11 @@ from typing import Set, Optional
 import os
 from dotenv import load_dotenv
 
+
+# 提前加载.env配置文件
 load_dotenv()
 
-
+# 定义minerU服务配置
 @dataclass
 class ImportConfig:
     """导入流程配置"""
