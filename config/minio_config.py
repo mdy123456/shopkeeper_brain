@@ -1,4 +1,4 @@
-# config/lm_config.py
+# config/minio_config.py
 
 from dataclasses import dataclass
 import os
@@ -7,19 +7,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 @dataclass
-class LLMConfig:
-    base_url: str
-    api_key : str
-    vl_model: str
-    llm_model: str
-    item_model: str
-    llm_temperature: float
+class MinIOConfig:
+    endpoint: str
+    access_key: str
+    secret_key: str
+    bucket_name: str
+    img_dir: str
 
-lm_config = LLMConfig(
-    base_url=os.getenv("OPENAI_API_BASE"),
-    api_key=os.getenv("OPENAI_API_KEY"),
-    vl_model=os.getenv("VL_MODEL"),
-    llm_model=os.getenv("LLM_DEFAULT_MODEL"),
-    item_model=os.getenv("ITEM_MODEL"),
-    llm_temperature=float(os.getenv("LLM_DEFAULT_TEMPERATURE"))
+minio_config = MinIOConfig(
+    endpoint=os.getenv("MINIO_ENDPOINT"),
+    access_key=os.getenv("MINIO_ACCESS_KEY"),
+    secret_key=os.getenv("MINIO_SECRET_KEY"),
+    bucket_name=os.getenv("MINIO_BUCKET_NAME"),
+    img_dir=os.getenv("MINIO_IMG_DIR"),
 )

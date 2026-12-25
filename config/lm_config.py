@@ -1,24 +1,25 @@
-# config1/mineru_config.py
+# config/lm_config.py
 
 from dataclasses import dataclass
 import os
 from dotenv import load_dotenv
 
-# 提前加载.env配置文件
 load_dotenv()
 
-# 定义minerU服务配置
 @dataclass
-class MineruConfig:
+class LLMConfig:
     base_url: str
-    api_token : str
+    api_key : str
+    vl_model: str
+    llm_model: str
+    item_model: str
+    llm_temperature: float
 
-mineru_config = MineruConfig(
-    base_url=os.getenv("MINERU_BASE_URL"),
-    api_token=os.getenv("MINERU_API_TOKEN")
+lm_config = LLMConfig(
+    base_url=os.getenv("OPENAI_API_BASE"),
+    api_key=os.getenv("OPENAI_API_KEY"),
+    vl_model=os.getenv("VL_MODEL"),
+    llm_model=os.getenv("LLM_DEFAULT_MODEL"),
+    item_model=os.getenv("ITEM_MODEL"),
+    llm_temperature=float(os.getenv("LLM_DEFAULT_TEMPERATURE"))
 )
-
-# print("base_url:", repr(mineru_config.base_url))
-# print("api_token:", repr(mineru_config.api_token))
-
-

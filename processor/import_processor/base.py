@@ -10,7 +10,7 @@ import logging
 
 from processor.import_processor.config import ImportConfig, get_config
 from processor.import_processor.exceptions import ImportProcessError
-from util.task_util import add_running_task, add_done_task
+from utils.task_utils import add_running_task, add_done_task
 
 T = TypeVar("T")  # 泛型状态类型
 
